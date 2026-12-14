@@ -30,11 +30,15 @@ jobs:
           packages: platform-tools
 
       
-      - name: Check available Android SDK packages
+      
+      - name: Install Android build tools
         run: |
-          echo "===== Android 37 SDK packages ====="
-          sdkmanager --list --channel=3 2>&1 | grep -E 'platforms;android-37|build-tools;37' || true
-          echo "===== SDK package check finished ====="
+          sdkmanager --install \
+            "platforms;android-37.2" \
+            "build-tools;37.0.0" \
+            "ndk;28.2.13676358" \
+            "cmake;3.22.1"
+
 
 
       - name: Setup Gradle
